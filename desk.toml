@@ -1,0 +1,22 @@
+# Trading desk autopilot settings. Read by `trading-desk-auto --config desk.toml`.
+
+# "paper" trades Alpaca's simulated account. "live" trades REAL MONEY and also needs the
+# environment variable TRADING_DESK_LIVE=I_ACCEPT_THE_RISK plus your live Alpaca keys.
+mode = "paper"
+enabled = true                 # set to false to stop all new trading
+
+provider = "gemini"            # "gemini" or "claude"
+# model = "gemini-2.5-flash"
+
+# Yahoo tickers. Crypto uses -USD (traded 24/7, long only). Stocks only trade while the market is open.
+watchlist = ["SPY", "QQQ", "AAPL", "MSFT", "NVDA", "BTC-USD", "ETH-USD"]
+
+risk_pct = 1.0                 # % of equity lost if a trade hits its stop (max 2)
+max_open_positions = 3
+max_position_pct = 20.0        # cap on one position's size, % of equity
+max_daily_loss_pct = 3.0       # stop opening trades after losing this much in a day
+flatten_on_daily_loss = false  # true = also close everything when that limit is hit
+allow_short = false            # stock shorts need a margin account
+stale_entry_hours = 24         # cancel unfilled crypto entries after this long
+
+journal_dir = "desk_journal"

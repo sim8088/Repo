@@ -4,3 +4,4 @@ __pycache__/
 desk_runs/
 .venv/
 .env
+desk_journal/

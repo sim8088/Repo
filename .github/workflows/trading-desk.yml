@@ -1,0 +1,55 @@
+name: Trading desk autopilot
+
+# Runs the desk once a day. Daily candles drive every decision, so more often adds cost, not edge.
+# 14:47 UTC is shortly after the US stock market opens (9:30 ET) all year round.
+on:
+  schedule:
+    - cron: "47 14 * * *"
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "What to do"
+        type: choice
+        options: [trade, dry-run, flatten]
+        default: trade
+
+concurrency:
+  group: trading-desk
+  cancel-in-progress: false
+
+jobs:
+  trade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
+      APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
+      # Repository variable: "paper" (default) or "live".
+      TRADING_DESK_MODE: ${{ vars.TRADING_DESK_MODE || 'paper' }}
+      # Live trading also needs this secret set to I_ACCEPT_THE_RISK.
+      TRADING_DESK_LIVE: ${{ secrets.TRADING_DESK_LIVE }}
+      # Repository variable: set to 1 to stop all new trades without editing code.
+      TRADING_DESK_HALT: ${{ vars.TRADING_DESK_HALT }}
+      NO_COLOR: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e ".[gemini,claude]"
+      - name: Run
+        run: |
+          case "${{ inputs.action || 'trade' }}" in
+            dry-run) trading-desk-auto --config desk.toml --dry-run ;;
+            flatten) trading-desk-auto --config desk.toml --flatten ;;
+            *)       trading-desk-auto --config desk.toml ;;
+          esac
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: desk-journal-${{ github.run_id }}
+          path: desk_journal/
+          retention-days: 90
