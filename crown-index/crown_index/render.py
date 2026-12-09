@@ -73,6 +73,7 @@ def page(title: str, body: str, depth: int = 0) -> str:
     up = "../" * depth
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)} · Crown Index</title>
+<meta name="claude:search" content="Crown Index work sample: a luxury watch research site with watch reference pages, comparable-sales tables that show which sales were used or rejected and why, a sourcing comparison of listings, search examples, alerts and deduplication decisions. Styled like a market research terminal. Sample data is fictitious.">
 <style>{CSS}</style></head><body>
 <header class="top"><a class="brand" href="{up}index.html">CROWN INDEX</a>
 <nav><a href="{up}index.html">Overview</a><a href="{up}ref/126334-0021.html">126334-0021</a>
