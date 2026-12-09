@@ -12,45 +12,68 @@ from .db import entity_label
 from .pipeline import AS_OF, PAGES, SAVED_SEARCHES, SEARCH_EXAMPLES, entity
 
 CSS = """
-:root{--ink:#16181d;--muted:#5d6470;--line:#dfdbd2;--paper:#faf8f4;--card:#fff;--accent:#1f4d3a;
---ok:#1f6b46;--okbg:#e6f2ea;--warn:#8a5a00;--warnbg:#fbf0d9;--bad:#9b2c2c;--badbg:#f8e5e3;--info:#24527a;--infobg:#e4eef7}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,
-Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums}
-a{color:var(--accent)}a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-header.top{background:#101411;color:#f1eee6;padding:14px 24px;display:flex;gap:24px;align-items:baseline;flex-wrap:wrap}
-header.top .brand{font-family:Georgia,"Times New Roman",serif;font-size:20px;letter-spacing:.08em;color:#f1eee6;text-decoration:none}
-header.top nav a{color:#cfc9b8;margin-right:16px;text-decoration:none;font-size:14px}header.top nav a:hover{color:#fff}
-.sample{background:var(--warnbg);color:var(--warn);padding:8px 24px;font-size:13px;border-bottom:1px solid #eedbb0}
-main{max-width:1180px;margin:0 auto;padding:24px}
-h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:normal;line-height:1.2}
-h1{font-size:30px;margin:4px 0 6px}h2{font-size:21px;margin:36px 0 10px;padding-top:10px;border-top:1px solid var(--line)}
-h3{font-size:17px;margin:18px 0 8px}
+/* VOICE  quiet, editorial luxury: few hues, fine rules, generous air
+   IDEA   a maison catalogue: each reference opens on a dark full-bleed plate, then calm reading
+   PICTURE the dark hero plate with the reference name set large and the value as its caption
+   COLOUR  white and warm stone, near-black plates, one oxblood accent; status colours kept muted
+   TYPE    Cormorant Garamond for display, Figtree for text; four sizes
+   LAYOUT  centred wordmark and nav, full-bleed hero, 1180px reading column */
+:root{color-scheme:light;--ink:#141414;--muted:#6b6862;--line:#e4e0d8;--paper:#fff;--stone:#f5f2ec;--plate:#111110;
+--plate-ink:#f3efe6;--accent:#7a1f2b;--ok:#2d5e45;--okbg:#e9f1ec;--warn:#7d5a12;--warnbg:#f7efdd;--bad:#8a2a2a;
+--badbg:#f6e7e5;--info:#2e4a63;--infobg:#e8eef3}
+*{box-sizing:border-box;min-width:0}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Figtree,-apple-system,"Segoe UI",Roboto,
+Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+header.top{background:#fff;border-bottom:1px solid var(--line);padding:22px 16px 0;text-align:center}
+header.top .brand{font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;font-weight:500;letter-spacing:.12em;
+color:var(--ink);text-decoration:none}
+header.top nav{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 28px;padding:14px 0 12px}
+header.top nav a{color:var(--ink);text-decoration:none;font-size:14px;padding:6px 0;border-bottom:1px solid transparent}
+header.top nav a:hover{border-bottom-color:var(--ink)}
+.sample{background:var(--stone);color:var(--muted);padding:9px max(5vw,16px);font-size:13px;text-align:center}
+main{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px) 64px}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px);margin:8px 0 10px}
+h2{font-size:clamp(26px,3vw,34px);margin:64px 0 16px;padding-top:28px;border-top:1px solid var(--line)}
+h3{font-size:22px;margin:32px 0 10px}
+.hero{margin-inline:calc(50% - 50vw);background:var(--plate);color:var(--plate-ink);
+padding:clamp(40px,7vw,96px) max(5vw,16px) clamp(36px,5vw,64px);text-align:center;
+background-image:radial-gradient(ellipse 70% 90% at 50% 0%,#2a2824 0%,transparent 70%)}
+.hero h1{color:#fff;max-width:900px;margin-inline:auto}.hero p{max-width:720px;margin:8px auto 0;color:#cfc9bc}
+.hero .crumbs,.hero .crumbs a{color:#a9a395}.hero code{background:#26241f;color:#e9e4d8}
+.hero .figure{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(40px,6vw,64px);color:#fff;margin-top:18px;line-height:1}
+.hero .caption{color:#b9b3a6;font-size:14px;margin-top:8px}
+.hero .badge{margin-top:12px}
+.hero a{color:#e9dcc6}
 .crumbs{color:var(--muted);font-size:13px}.crumbs a{color:var(--muted)}
 .muted{color:var(--muted)}.small{font-size:13px}
-.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px}
-.kpi .v{font-size:26px;font-family:Georgia,serif}.kpi .l{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
-.badge{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;font-weight:600;white-space:nowrap}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+.card{background:var(--stone);border:0;border-radius:0;padding:22px 24px}
+.kpi .v{font-size:30px;font-family:"Cormorant Garamond",Georgia,serif;line-height:1.1}
+.kpi .l{color:var(--muted);font-size:13px}
+.badge{display:inline-block;padding:2px 10px;border-radius:2px;font-size:12px;font-weight:600;white-space:nowrap;border:1px solid currentColor}
 .b-ok{background:var(--okbg);color:var(--ok)}.b-warn{background:var(--warnbg);color:var(--warn)}
-.b-bad{background:var(--badbg);color:var(--bad)}.b-info{background:var(--infobg);color:var(--info)}.b-mute{background:#eee;color:#555}
-.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--card)}
-table{border-collapse:collapse;width:100%;font-size:13.5px}
-th,td{padding:7px 10px;border-bottom:1px solid #eeebe4;text-align:left;vertical-align:top}
-th{background:#f3f0e9;font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#444;position:sticky;top:0}
-td.n,th.n{text-align:right;white-space:nowrap}tr.used td{background:#f6fbf7}tr.rej td{color:#555}
-tr:last-child td{border-bottom:0}
-.value{font-family:Georgia,serif;font-size:34px}.range{color:var(--muted)}
-.explain li{margin:3px 0}
-details{margin:10px 0}summary{cursor:pointer;color:var(--accent);font-weight:600}
-.tiles{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
-.tile{border:1px dashed #c9c3b5;border-radius:6px;padding:12px;background:#fdfcf9;min-height:120px;font-size:13px}
-.tile .k{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
-code{background:#f0ede6;padding:1px 4px;border-radius:3px;font-size:12.5px}
-.chart{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px}
-.legend span{margin-right:14px;font-size:12px;color:var(--muted)}
-ul.plain{list-style:none;padding:0;margin:0}ul.plain li{padding:6px 0;border-bottom:1px solid #eeebe4}
-@media (max-width:640px){main{padding:14px}h1{font-size:24px}.value{font-size:28px}}
+.b-bad{background:var(--badbg);color:var(--bad)}.b-info{background:var(--infobg);color:var(--info)}.b-mute{background:#f1f0ed;color:#5d5a55}
+.tablewrap{overflow-x:auto;border-top:1px solid var(--ink);background:#fff}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:600;font-size:13px;color:var(--muted);background:#fff}
+td.n,th.n{text-align:right;white-space:nowrap}tr.used td{background:#f7faf8}tr.rej td{color:#55524d}
+.value{font-family:"Cormorant Garamond",Georgia,serif;font-size:46px;line-height:1.05;margin-top:6px}.range{color:var(--muted)}
+.explain{padding-left:20px}.explain li{margin:4px 0}
+details{margin:14px 0}summary{cursor:pointer;color:var(--accent);font-weight:600;padding:8px 0}
+.tiles{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr))}
+.tile{background:linear-gradient(160deg,#f7f4ee,#ebe6dc);padding:18px;min-height:150px;font-size:13px}
+.tile .k{font-size:12px;color:var(--muted);margin-bottom:4px}
+code{background:var(--stone);padding:1px 5px;font-size:12.5px;overflow-wrap:anywhere}
+blockquote{margin:12px 0;padding:4px 0 4px 18px;border-left:2px solid var(--accent);font-family:"Cormorant Garamond",Georgia,serif;font-size:22px}
+.chart{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin-top:20px}
+.legend span{margin-right:16px;font-size:12px;color:var(--muted)}
+ul.plain{list-style:none;padding:0;margin:0}ul.plain li{padding:9px 0;border-bottom:1px solid var(--line)}
+h1,h2,h3,.value,.kpi .v,.hero .figure,blockquote{font-variant-numeric:lining-nums tabular-nums}
+@media (max-width:600px){header.top .brand{font-size:24px}header.top nav{gap:2px 18px}.value{font-size:38px}table{font-size:13px}}
 """
 
 STATUS = {"ok": ("Valued from exact comps", "b-ok"), "fallback": ("Family fallback estimate", "b-warn"),
@@ -74,11 +97,13 @@ def page(title: str, body: str, depth: int = 0) -> str:
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)} · Crown Index</title>
 <meta name="claude:search" content="Crown Index work sample: a luxury watch research site with watch reference pages, comparable-sales tables that show which sales were used or rejected and why, a sourcing comparison of listings, search examples, alerts and deduplication decisions. Styled like a market research terminal. Sample data is fictitious.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
 <style>{CSS}</style></head><body>
 <header class="top"><a class="brand" href="{up}index.html">CROWN INDEX</a>
 <nav><a href="{up}index.html">Overview</a><a href="{up}ref/126334-0021.html">126334-0021</a>
 <a href="{up}ref/126334-0022.html">126334-0022</a><a href="{up}ref/126610LV.html">126610LV</a>
-<a href="{up}dedup.html">Deduplication</a></nav></header>
+<a href="{up}ref/126334.html">Datejust 41 family</a><a href="{up}dedup.html">Deduplication</a></nav></header>
 <div class="sample" role="note"><strong>Work sample.</strong> Dealers, marketplace, auction house, listings, prices and
 exchange rates are fictitious and exist only to exercise the method. Reference numbers are real; their specifications
 are unverified until checked against captured manufacturer material.</div>
@@ -381,8 +406,13 @@ def watch_page(conn, slug: str, vals: dict, extra: str = "") -> str:
         fallback_html = (f"<details{' open' if v.status == 'fallback' else ''}><summary>Family fallback comps "
                          f"({sum(c.used for c in v.fallback)} used)</summary>"
                          + comps_table(v.fallback, show_identity_rejects=False) + "</details>")
-    body = f"""<div class="crumbs">{crumbs}</div><h1>{e(title)}</h1>
-<p class="muted small">Stable link <code>/ref/{e(slug)}</code> · also searched as {', '.join(f'<code>{e(a)}</code>' for a in aliases)}</p>
+    lbl, bcls = STATUS[v.status]
+    fig = usd(v.point_usd) if v.point_usd else "No value published"
+    cap = (f"Supported range {usd(v.low_usd)} – {usd(v.high_usd)} · {v.n_used} confirmed sales"
+           if v.point_usd else "The evidence fails the methodology, so no number is shown")
+    body = f"""<section class="hero"><div class="crumbs">{crumbs}</div><h1>{e(title)}</h1>
+<div class="figure">{fig}</div><div class="caption">{cap}</div><span class="badge {bcls}">{lbl}</span>
+<p class="small">Stable link <code>/ref/{e(slug)}</code> · also searched as {', '.join(f'<code>{e(a)}</code>' for a in aliases)}</p></section>
 {extra}
 <h2 id="value">What is it worth?</h2>{valuation_card(v)}{chart(v, AS_OF)}
 <h3>Comparable sales: what was used and what was rejected</h3>
@@ -430,7 +460,8 @@ def dedup_page(conn) -> str:
         ], numeric={3}))
     groups = conn.execute("SELECT watch_id, GROUP_CONCAT(s.key||' '||l.source_listing_id, ', ') AS m, COUNT(*) n "
                           "FROM listing l JOIN source s ON s.id=l.source_id GROUP BY watch_id HAVING n>1").fetchall()
-    body = f"""<h1>Deduplication decisions</h1>
+    body = f"""<section class="hero"><h1>Deduplication decisions</h1>
+<p>Which listings are the same physical watch, and the evidence for each decision.</p></section>
 <p>Pairs are compared only across sources, within the same base reference, when at least one signal suggests they
 might be the same watch. Thresholds: score ≥ 0.80 merges, ≤ 0.20 keeps apart, anything between goes to a reviewer and
 <strong>stays distinct</strong> until someone decides. A conflicting serial tail or warranty-card month is decisive.
@@ -508,8 +539,9 @@ def index_page(state: dict) -> str:
     audit = "".join(tr([e(r["at"]), e(r["actor"]), e(r["action"]), e(r["entity_type"]), str(r["entity_id"] or ""),
                         f"<code>{e(r['detail_json'][:140])}</code>"])
                     for r in conn.execute("SELECT * FROM audit_log ORDER BY id DESC LIMIT 12"))
-    body = f"""<h1>Crown Index: identity, sourcing and comps work sample</h1>
-<p>One Datejust 41 Wimbledon, seen through a dealer feed, a marketplace and an auction archive, taken from
+    body = f"""<section class="hero"><h1>Every watch, identified, sourced and valued on the evidence</h1>
+<p>A work sample of identity, sourcing and comparable-sales valuation, starting with the Datejust 41 Wimbledon.</p></section>
+<p style="margin-top:40px">One Datejust 41 Wimbledon, seen through a dealer feed, a marketplace and an auction archive, taken from
 ingestion to identity, deduplication, valuation, alerts and audit. The two bracelet configurations get separate pages
 and separate comps; the 126334 family appears only as a labelled fallback; the Starbucks, the 126610LN and the Hulk
 never share a market.</p>
