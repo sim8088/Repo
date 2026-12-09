@@ -1,5 +1,8 @@
 # AI Trading Desk
 
+> This repository also contains [`crown-index/`](crown-index/), a separate work sample for the Crown Index
+> watch-market brief: identity model, multi-source ingestion, deduplication and explainable comps.
+
 A multi-agent AI "hedge fund desk" for the command line. Give it a ticker and a team of AI agents
 researches it, replays the setup on past candles, argues both sides, checks the risk, and a judge makes
 the call: **GO**, **GO SMALLER** or **DON'T GO**. The plan is sized to risk 1% of the account,

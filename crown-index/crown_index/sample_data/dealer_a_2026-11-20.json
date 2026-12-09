@@ -1,0 +1,31 @@
+{
+  "feed_generated": "2026-11-20T08:00:00Z",
+  "_note": "SAMPLE DATA - fictitious dealer and prices",
+  "items": [
+    {"sku": "A-1001", "model": "Rolex Datejust 41 126334-0021 Wimbledon, Oyster", "reference": "126334-0021",
+     "dial": "Slate (Wimbledon)", "bracelet": "Oyster", "bezel": "Fluted white gold",
+     "price": {"amount": 14950, "currency": "USD"}, "state": "available", "condition": "Excellent",
+     "set": {"box": true, "papers": true, "card_date": "2022-03"}, "serial_last4": "A7Q2",
+     "image_phash": "f0e1d2c3b4a59687", "location": {"country": "US"}, "shipping_usd": 75},
+    {"sku": "A-1002", "model": "Rolex Datejust 41 Wimbledon Jubilee 126334-0022", "reference": "126334-0022",
+     "dial": "Wimbledon", "bracelet": "Jubilee", "price": {"amount": 15450, "currency": "USD"},
+     "state": "available", "condition": "Excellent",
+     "set": {"box": true, "papers": true, "card_date": "2023-06"}, "serial_last4": "K93D",
+     "image_phash": "1a2b3c4d5e6f7081", "location": {"country": "US"}, "shipping_usd": 75},
+    {"sku": "A-1003", "model": "Rolex Submariner Date 126610LV 'Starbucks'", "reference": "126610LV",
+     "dial": "Black", "bracelet": "Oyster", "bezel": "Green ceramic",
+     "price": {"amount": 16900, "currency": "USD"}, "state": "available", "condition": "Unworn",
+     "set": {"box": true, "papers": true, "card_date": "2024-01"}, "serial_last4": "Z0B4",
+     "image_phash": "9988776655443322", "location": {"country": "US"}, "shipping_usd": 75},
+    {"sku": "A-1004", "model": "Rolex Submariner Date 'Hulk' green", "reference": "126610LV",
+     "dial": "Black", "bracelet": "Oyster", "bezel": "Green",
+     "price": {"amount": 17500, "currency": "USD"}, "state": "available", "condition": "Very good",
+     "set": {"box": true, "papers": false}, "serial_last4": "Q8N1",
+     "image_phash": "0123012301230123", "location": {"country": "US"}, "shipping_usd": 75},
+    {"sku": "A-0990", "model": "Rolex Datejust 41 126334-0021 Wimbledon, Oyster", "reference": "126334-0021",
+     "dial": "Wimbledon", "bracelet": "Oyster", "price": {"amount": 16500, "currency": "USD"},
+     "state": "sold", "sold": {"amount": 16200, "currency": "USD", "date": "2026-10-01"},
+     "condition": "Excellent", "set": {"box": true, "papers": true, "card_date": "2021-11"},
+     "serial_last4": "M4T8", "image_phash": "2b2b2b2b11111111", "location": {"country": "US"}}
+  ]
+}

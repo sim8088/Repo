@@ -1,0 +1,1 @@
+"""Crown Index work sample."""
